@@ -1,0 +1,121 @@
+/* RITIKA — minimalist portfolio */
+:root {
+  --ink: #202722;
+  --muted: #737b74;
+  --paper: #fbfcf9;
+  --soft: #f1f4ef;
+  --line: #dfe5dc;
+  --accent: #8da18b;
+  --dark: #26342c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { position: sticky; top: 0; z-index: 10; background: rgba(251,252,249,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(223,229,220,.8); }
+.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font: 800 2rem "Manrope", sans-serif; letter-spacing: -3px; }
+.logo span, h1 span, h2 em, h1 em { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 34px; font-size: .88rem; color: #59625b; }
+.nav-links a:hover, .social-links a:hover, .text-link:hover { color: var(--accent); }
+.nav-contact { color: var(--ink) !important; font-weight: 700; }
+.nav-contact span { color: var(--accent); }
+.menu-toggle { display: none; border: 0; background: none; font-size: 1.5rem; }
+.hero { min-height: 650px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; padding-block: 76px; }
+.eyebrow { font-size: .72rem; letter-spacing: .16em; font-weight: 700; color: var(--muted); }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: "Manrope", sans-serif; letter-spacing: -.055em; line-height: 1.12; }
+h1 { font-size: clamp(3.1rem, 6vw, 5.4rem); margin: 25px 0; }
+h1 em, h2 em { font-style: normal; }
+.hero-text { max-width: 510px; color: var(--muted); font-size: 1.08rem; }
+.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 34px; }
+.button { display: inline-flex; align-items: center; gap: 24px; padding: 14px 20px; font-size: .88rem; font-weight: 700; transition: transform .2s, background .2s; }
+.button:hover { transform: translateY(-3px); }
+.button-dark { background: var(--dark); color: white; }
+.button-dark:hover { background: #405347; }
+.text-link { font-size: .9rem; font-weight: 700; }
+.text-link span { margin-left: 7px; color: var(--accent); }
+.hero-meta { display: flex; gap: 25px; margin-top: 74px; color: #929991; font-size: .62rem; letter-spacing: .13em; }
+.hero-visual { min-height: 430px; background: var(--soft); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.visual-top, .visual-bottom { display: flex; justify-content: space-between; color: #7e897f; font-size: .62rem; letter-spacing: .12em; }
+.geometry { position: relative; width: 100%; height: 310px; display: grid; place-items: center; }
+.geo-circle { width: 225px; height: 225px; border: 1px solid #a8b6a5; border-radius: 50%; position: absolute; }
+.geo-circle::before { content: ""; position: absolute; inset: 25px; border: 1px solid #c4cec1; border-radius: 50%; }
+.geo-line { height: 290px; width: 1px; background: #b9c5b6; transform: rotate(42deg); position: absolute; }
+.geo-block { width: 130px; height: 160px; background: #a6b59f; opacity: .72; transform: rotate(32deg) skewY(-8deg); }
+.geo-label { position: absolute; right: 7%; bottom: 10%; font: 800 1.1rem/1.25 "Manrope"; letter-spacing: .1em; color: var(--dark); }
+.section { padding-block: 112px; }
+.section-soft { background: var(--soft); }
+.section-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
+h2 { font-size: clamp(2.5rem, 4vw, 3.8rem); margin: 18px 0 0; }
+.section-content { max-width: 620px; padding-top: 24px; color: var(--muted); }
+.large-copy { color: var(--ink); font: 500 1.35rem/1.55 "Manrope"; letter-spacing: -.025em; }
+.section-content .text-link { display: inline-block; margin-top: 15px; color: var(--ink); }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 54px; }
+.section-note { max-width: 270px; color: var(--muted); font-size: .92rem; margin-bottom: 4px; }
+.timeline { border-top: 1px solid var(--line); }
+.timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 30px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.timeline-year { color: var(--accent); font-size: .72rem; letter-spacing: .12em; font-weight: 700; }
+.timeline-item h3, .skill-card h3, .project-info h3 { font: 700 1.1rem "Manrope"; margin-bottom: 7px; }
+.timeline-item p { color: var(--muted); margin-bottom: 6px; }
+.timeline-item .muted { font-size: .88rem; }
+.skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.skill-card { min-height: 190px; padding: 24px; background: var(--paper); border: 1px solid var(--line); }
+.skill-card span { color: var(--accent); font-size: .72rem; }
+.skill-card h3 { margin-top: 28px; }
+.skill-card p, .project-info p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.project-art { height: 270px; position: relative; overflow: hidden; padding: 20px; }
+.project-art > span { position: relative; z-index: 1; font-size: .65rem; letter-spacing: .14em; }
+.art-one { background: #e8ede5; }
+.art-shape { position: absolute; width: 210px; height: 210px; border: 1px solid #91a18d; transform: rotate(45deg); top: 55px; left: 30%; }
+.art-shape::before, .art-shape::after { content: ""; position: absolute; inset: 24px; border: 1px solid #b2c0ae; }
+.art-shape::after { inset: 50px; background: #a7b69f; opacity: .55; }
+.art-two { background: #e9ece8; }
+.art-lines { position: absolute; inset: 45px 15%; background: repeating-linear-gradient(135deg, transparent 0 18px, #a6b3a4 19px 20px); opacity: .75; transform: skewY(-12deg); }
+.project-info { display: flex; justify-content: space-between; gap: 15px; padding: 22px 0 30px; }
+.project-arrow { color: var(--accent); font-size: 1.3rem; }
+.edit-hint { color: var(--muted); font-size: .8rem; }
+.highlight-list { list-style: none; padding: 0; margin: 25px 0 0; }
+.highlight-list li { display: flex; gap: 20px; padding: 17px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.highlight-list span { color: var(--accent); font-size: .75rem; }
+.contact-section { background: var(--dark); color: white; padding: 100px 0 70px; }
+.contact-section .eyebrow { color: #b3c0b1; }
+.contact-section h2 { font-size: clamp(3.2rem, 7vw, 6rem); margin: 22px 0; }
+.contact-section h2 em { color: #a8b99f; }
+.contact-section p:not(.eyebrow) { color: #c2cbc1; }
+.button-light { background: #e8eee5; color: var(--dark); margin-top: 18px; }
+.social-links { display: flex; gap: 28px; margin-top: 85px; font-size: .85rem; color: #d1d9d0; }
+.footer { min-height: 90px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.footer p, .footer > a:last-child { color: var(--muted); font-size: .78rem; margin: 0; }
+.footer .logo { font-size: 1.6rem; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 65px; }
+  .hero-visual { min-height: 360px; }
+  .section-grid { grid-template-columns: 1fr; gap: 24px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .skill-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .container { width: min(100% - 36px, 1120px); }
+  .nav { min-height: 66px; }
+  .menu-toggle { display: block; color: var(--ink); }
+  .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 20px 24px 26px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+  .nav-links.open { display: flex; }
+  h1 { font-size: 3.2rem; }
+  .hero-meta { flex-direction: column; gap: 8px; margin-top: 48px; }
+  .hero-visual { min-height: 320px; }
+  .geometry { height: 230px; }
+  .geo-circle { width: 175px; height: 175px; }
+  .geo-line { height: 220px; }
+  .geo-block { width: 100px; height: 125px; }
+  .section { padding-block: 78px; }
+  .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+  .skill-grid, .project-grid { grid-template-columns: 1fr; }
+  .skill-card { min-height: 150px; }
+  .project-art { height: 220px; }
+  .social-links { flex-wrap: wrap; gap: 18px; margin-top: 60px; }
+  .footer { padding-block: 20px; flex-wrap: wrap; }
+}
